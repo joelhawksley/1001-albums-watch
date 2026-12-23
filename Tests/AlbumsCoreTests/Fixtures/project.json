@@ -1,0 +1,37 @@
+{
+  "shareableUrl": "https://1001albumsgenerator.com/shares/sample",
+  "currentAlbum": {
+    "uuid": "5f34ee8bf0857e55ed5ec063",
+    "artist": "Madonna",
+    "images": [
+      {"height": 640, "width": 640, "url": "https://example.com/large.png"},
+      {"height": 300, "width": 300, "url": "https://example.com/medium.png"},
+      {"height": 64, "width": 64, "url": "https://example.com/small.png"}
+    ],
+    "name": "Ray Of Light",
+    "releaseDate": "1998"
+  },
+  "currentAlbumNotes": "",
+  "updateFrequency": "dailyWithWeekends",
+  "paused": true,
+  "history": [
+    {
+      "generatedAlbumId": "60f931ad88a88f0966c0826b",
+      "album": {"uuid": "5f34ee8bf0857e55ed5ec079", "artist": "Stan Getz", "name": "Jazz Samba", "releaseDate": "1962"},
+      "rating": 1,
+      "review": "",
+      "generatedAt": "2020-08-10T01:00:00.024Z"
+    },
+    {
+      "generatedAlbumId": "6aded3e297ce6a72c16d8651",
+      "album": {"uuid": "5f34ee8bf0857e55ed5eba11", "artist": "XTC", "name": "Skylarking", "releaseDate": "1986"},
+      "generatedAt": "2026-10-25T04:15:30.087Z"
+    },
+    {
+      "generatedAlbumId": "6ae2c86dba337b633d982a15",
+      "album": {"uuid": "5f34ee8bf0857e55ed5ebfa4", "artist": "Beck", "name": "Odelay", "releaseDate": "1996"},
+      "rating": "did-not-listen",
+      "generatedAt": "2026-10-28T04:15:41.192Z"
+    }
+  ]
+}
