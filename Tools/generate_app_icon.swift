@@ -23,27 +23,22 @@ guard let space = CGColorSpace(name: CGColorSpace.sRGB),
                               space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
 else { fatalError("Could not create the icon canvas.") }
 
-context.setFillColor(color(0xFF7A00))
+// The record is full-bleed so the watch's circular mask becomes its edge.
+let recordRadius: CGFloat = 725
+context.setFillColor(color(0x0D0D0D))
 context.fill(CGRect(x: 0, y: 0, width: size, height: size))
 
-// The record spans 80% of the canvas so an orange ring remains inside the circular watch mask.
-let recordRadius: CGFloat = 410
-context.setFillColor(color(0x0D0D0D))
-context.fillEllipse(in: circle(recordRadius))
-
 context.saveGState()
-context.addEllipse(in: circle(recordRadius))
-context.clip()
 // Overlapping low-alpha wedges approximate a soft reflection across opposite quadrants.
 for base in [CGFloat.pi * 3 / 4, -CGFloat.pi / 4] {
     for step in 0..<10 {
-        let spread = CGFloat(10 - step) * 0.028
+        let spread = CGFloat(10 - step) * 0.034
         let wedge = CGMutablePath()
         wedge.move(to: center)
         wedge.addArc(center: center, radius: recordRadius, startAngle: base - spread, endAngle: base + spread, clockwise: false)
         wedge.closeSubpath()
         context.addPath(wedge)
-        context.setFillColor(color(0xFFFFFF, alpha: 0.022))
+        context.setFillColor(color(0xFFFFFF, alpha: 0.024))
         context.fillPath()
     }
 }
@@ -51,30 +46,25 @@ context.restoreGState()
 
 context.setLineWidth(3)
 context.setStrokeColor(color(0x5A5A5A, alpha: 0.32))
-for radius in stride(from: CGFloat(390), through: 165, by: -17) {
+for radius in stride(from: CGFloat(500), through: 220, by: -18) {
     context.strokeEllipse(in: circle(radius))
 }
 
-let labelRadius: CGFloat = 123
-context.setFillColor(color(0xF8EED5))
+let labelRadius: CGFloat = 189
+context.setFillColor(color(0xFF7A00))
 context.fillEllipse(in: circle(labelRadius))
 
 let star = CGMutablePath()
 for point in 0..<10 {
-    let radius: CGFloat = point.isMultiple(of: 2) ? 96 : 40
+    let radius: CGFloat = point.isMultiple(of: 2) ? 129 : 54
     let angle = CGFloat.pi / 2 + CGFloat(point) * .pi / 5
-    let position = CGPoint(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius - 6)
+    let position = CGPoint(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius - 8)
     point == 0 ? star.move(to: position) : star.addLine(to: position)
 }
 star.closeSubpath()
 context.addPath(star)
-context.setFillColor(color(0xFFC400))
+context.setFillColor(color(0xF8EED5))
 context.fillPath()
-context.addPath(star)
-context.setLineJoin(.round)
-context.setLineWidth(5)
-context.setStrokeColor(color(0xD98E00))
-context.strokePath()
 
 guard let image = context.makeImage() else { fatalError("Could not render the icon.") }
 
