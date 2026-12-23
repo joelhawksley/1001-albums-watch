@@ -7,7 +7,7 @@ public struct ProjectName: Hashable, Sendable {
     public init(_ input: String) throws {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         let slug: String
-        if text.contains("/") {
+        if text.contains("://") || text.lowercased().hasPrefix("\(Self.host)/") {
             let address = text.contains("://") ? text : "https://\(text)"
             guard let url = URLComponents(string: address),
                   ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
@@ -17,15 +17,14 @@ public struct ProjectName: Hashable, Sendable {
             else { throw AlbumsError.invalidAddress }
             slug = String(path.1)
         } else {
-            slug = text
+            let path = text.wholeMatch(of: #/\/?([^\/]+)\/?/#)
+            slug = path.map { String($0.1) } ?? ""
         }
         guard slug.wholeMatch(of: #/[A-Za-z0-9_-]+/#) != nil,
               !["shares", "api"].contains(slug.lowercased())
         else { throw AlbumsError.invalidAddress }
         value = slug.lowercased()
     }
-
-    public var address: String { "https://\(Self.host)/\(value)" }
 }
 
 public struct Album: Codable, Sendable {

@@ -5,7 +5,7 @@ public enum AlbumsError: LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .invalidAddress: "Enter a project name or a project URL from 1001albumsgenerator.com."
+        case .invalidAddress: "Enter only your project path, such as your-project."
         case .projectNotFound: "Project not found. Check the URL and try again."
         case .invalidResponse: "The service returned an unexpected response."
         case .invalidRating: "Choose a rating from 1 to 5."

@@ -2,8 +2,8 @@
 require "xcodeproj"
 
 Dir.chdir(File.expand_path("..", __dir__))
-project = Xcodeproj::Project.new("AlbumsWatch.xcodeproj")
-target = project.new_target(:application, "AlbumsWatch", :watchos, "10.0")
+project = Xcodeproj::Project.new("WatchAlbums.xcodeproj")
+target = project.new_target(:application, "WatchAlbums", :watchos, "10.0")
 Dir["Apps/Watch/*.swift"].sort.each do |path|
   target.source_build_phase.add_file_reference(project.main_group.new_file(path))
 end
@@ -24,7 +24,7 @@ target.build_configurations.each do |config|
     "CODE_SIGN_STYLE" => "Automatic",
     "CURRENT_PROJECT_VERSION" => "1",
     "GENERATE_INFOPLIST_FILE" => "YES",
-    "INFOPLIST_KEY_CFBundleDisplayName" => "Albums",
+    "INFOPLIST_KEY_CFBundleDisplayName" => "WatchAlbums",
     "INFOPLIST_KEY_WKApplication" => "YES",
     "INFOPLIST_KEY_WKWatchOnly" => "YES",
     "MARKETING_VERSION" => "0.1.0",
@@ -42,4 +42,4 @@ project.save
 scheme = Xcodeproj::XCScheme.new
 scheme.add_build_target(target)
 scheme.set_launch_target(target)
-scheme.save_as(project.path, "AlbumsWatch", true)
+scheme.save_as(project.path, "WatchAlbums", true)

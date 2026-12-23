@@ -2,7 +2,7 @@ import AlbumsCore
 import SwiftUI
 
 @main
-struct AlbumsWatchApp: App {
+struct WatchAlbumsApp: App {
     @State private var store = ProjectStore()
 
     var body: some Scene {
@@ -56,7 +56,7 @@ private struct HomeView: View {
                     }
                     .disabled(store.isBusy)
                 }
-                .navigationTitle("Albums")
+                .navigationTitle("WatchAlbums")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { settings = true } label: {
@@ -86,7 +86,10 @@ private struct ProjectForm: View {
     var body: some View {
         List {
             Section {
-                TextField("URL or project name", text: $input)
+                Text("1001albumsgenerator.com/")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                TextField("project path", text: $input)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 if let error { Text(error).font(.footnote).foregroundStyle(.orange) }
@@ -104,16 +107,16 @@ private struct ProjectForm: View {
                 .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.isBusy)
                 if store.isBusy { ProgressView("Checking project") }
             } header: {
-                Text("Project")
+                Text("Project path")
             } footer: {
-                Text("Use your 1001 Albums Generator project URL, not a share link.")
+                Text("Enter only the part after the slash, not a share link.")
             }
             if !onboarding, let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
                 Section("About") { Text("Version \(version)") }
             }
         }
         .navigationTitle(onboarding ? "Connect" : "Settings")
-        .onAppear { input = store.name?.address ?? "" }
+        .onAppear { input = store.name?.value ?? "" }
     }
 }
 

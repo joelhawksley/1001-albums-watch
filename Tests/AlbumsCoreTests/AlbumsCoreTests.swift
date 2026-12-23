@@ -8,7 +8,7 @@ struct AlbumsCoreTests {
     }
 
     @Test(arguments: [
-        " sample-project ", "https://1001albumsgenerator.com/sample-project/",
+        " sample-project ", "/sample-project/", "https://1001albumsgenerator.com/sample-project/",
         "1001albumsgenerator.com/sample-project", "https://1001albumsgenerator.com/Sample-Project?x=1"
     ])
     func acceptsProjectAddresses(_ input: String) throws {
@@ -16,7 +16,7 @@ struct AlbumsCoreTests {
     }
 
     @Test(arguments: [
-        "", "https://example.org/project", "https://1001albumsgenerator.com.evil.example/project",
+        "", "project/history", "example.org/project", "https://example.org/project", "https://1001albumsgenerator.com.evil.example/project",
         "https://1001albumsgenerator.com/shares/id", "https://1001albumsgenerator.com/project/history",
         "https://1001albumsgenerator.com/a%2Fb", "https://name@1001albumsgenerator.com/project"
     ])

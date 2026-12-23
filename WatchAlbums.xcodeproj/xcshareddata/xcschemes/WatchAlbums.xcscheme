@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B5537FB63A2A32C006CAE22E8C1C7424"
-               BuildableName = "AlbumsWatch.app"
-               BlueprintName = "AlbumsWatch"
-               ReferencedContainer = "container:AlbumsWatch.xcodeproj">
+               BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+               BuildableName = "WatchAlbums.app"
+               BlueprintName = "WatchAlbums"
+               ReferencedContainer = "container:WatchAlbums.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -30,10 +30,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B5537FB63A2A32C006CAE22E8C1C7424"
-            BuildableName = "AlbumsWatch.app"
-            BlueprintName = "AlbumsWatch"
-            ReferencedContainer = "container:AlbumsWatch.xcodeproj">
+            BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+            BuildableName = "WatchAlbums.app"
+            BlueprintName = "WatchAlbums"
+            ReferencedContainer = "container:WatchAlbums.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -53,10 +53,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B5537FB63A2A32C006CAE22E8C1C7424"
-            BuildableName = "AlbumsWatch.app"
-            BlueprintName = "AlbumsWatch"
-            ReferencedContainer = "container:AlbumsWatch.xcodeproj">
+            BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+            BuildableName = "WatchAlbums.app"
+            BlueprintName = "WatchAlbums"
+            ReferencedContainer = "container:WatchAlbums.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -70,10 +70,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B5537FB63A2A32C006CAE22E8C1C7424"
-            BuildableName = "AlbumsWatch.app"
-            BlueprintName = "AlbumsWatch"
-            ReferencedContainer = "container:AlbumsWatch.xcodeproj">
+            BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+            BuildableName = "WatchAlbums.app"
+            BlueprintName = "WatchAlbums"
+            ReferencedContainer = "container:WatchAlbums.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
