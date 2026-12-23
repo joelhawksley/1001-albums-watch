@@ -7,6 +7,7 @@ target = project.new_target(:application, "WatchAlbums", :watchos, "10.0")
 Dir["Apps/Watch/*.swift"].sort.each do |path|
   target.source_build_phase.add_file_reference(project.main_group.new_file(path))
 end
+target.resources_build_phase.add_file_reference(project.main_group.new_file("Apps/Watch/Assets.xcassets"))
 
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
 package.relative_path = "."
@@ -21,6 +22,7 @@ target.frameworks_build_phase.files << build_file
 
 target.build_configurations.each do |config|
   config.build_settings.merge!(
+    "ASSETCATALOG_COMPILER_APPICON_NAME" => "AppIcon",
     "CODE_SIGN_STYLE" => "Automatic",
     "CURRENT_PROJECT_VERSION" => "1",
     "GENERATE_INFOPLIST_FILE" => "YES",
@@ -35,6 +37,7 @@ target.build_configurations.each do |config|
     "TARGETED_DEVICE_FAMILY" => "4",
     "WATCHOS_DEPLOYMENT_TARGET" => "10.0"
   )
+  config.build_settings.delete("ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME")
 end
 
 project.predictabilize_uuids

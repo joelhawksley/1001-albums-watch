@@ -7,26 +7,28 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1DF8EDA5AFCFDE58F10CC17489401F64 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF254D5F1AD3E6A009E36403C3D79760 /* ProjectStore.swift */; };
-		3160E707E2E9E0CE861DBEF06E28ECBC /* AlbumsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 56B8226E2F3B07CDDB23C81370ABB8D3 /* AlbumsCore */; };
-		80EAADB065E904790D7EBB67855C3A4E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8FA39D534ADEBB27081B721DAAE0FE5 /* Foundation.framework */; };
-		BE0B4B45AC85D9503AEE7DC7517E43BD /* WatchAlbumsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C814B80EC602ACF54D3AD9386BCC8B /* WatchAlbumsApp.swift */; };
+		2F62440C9CA5E6FD894FBA814C9DB0F0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8FA39D534ADEBB27081B721DAAE0FE5 /* Foundation.framework */; };
+		3014565AEA88732C51D22EB495DED241 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2C7937AD2966C9F1B001DD683AF6DED /* Assets.xcassets */; };
+		3D0214A64DB9CADCE3024BA69E172597 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF254D5F1AD3E6A009E36403C3D79760 /* ProjectStore.swift */; };
+		64D5FD5F946FD08972DA1E7B031A773D /* WatchAlbumsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C814B80EC602ACF54D3AD9386BCC8B /* WatchAlbumsApp.swift */; };
+		8B737650D94255A2DC4708427C5166BE /* AlbumsCore in Frameworks */ = {isa = PBXBuildFile; productRef = B2EC98F1F2DDA27030BB348F11CBC395 /* AlbumsCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		891A8BD971EC4122158E2C79DBF61A44 /* WatchAlbums.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchAlbums.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2C7937AD2966C9F1B001DD683AF6DED /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Apps/Watch/Assets.xcassets; sourceTree = "<group>"; };
 		BF254D5F1AD3E6A009E36403C3D79760 /* ProjectStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProjectStore.swift; path = Apps/Watch/ProjectStore.swift; sourceTree = "<group>"; };
 		C3C814B80EC602ACF54D3AD9386BCC8B /* WatchAlbumsApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WatchAlbumsApp.swift; path = Apps/Watch/WatchAlbumsApp.swift; sourceTree = "<group>"; };
 		C8FA39D534ADEBB27081B721DAAE0FE5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		1CC9000026804FD7FC26280763F74033 /* Frameworks */ = {
+		200AD6F51D4F00E3A7F83DA8F192F227 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				80EAADB065E904790D7EBB67855C3A4E /* Foundation.framework in Frameworks */,
-				3160E707E2E9E0CE861DBEF06E28ECBC /* AlbumsCore in Frameworks */,
+				2F62440C9CA5E6FD894FBA814C9DB0F0 /* Foundation.framework in Frameworks */,
+				8B737650D94255A2DC4708427C5166BE /* AlbumsCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -56,6 +58,7 @@
 				FA7B588DEF718B2B8547C93DB56637D4 /* Frameworks */,
 				BF254D5F1AD3E6A009E36403C3D79760 /* ProjectStore.swift */,
 				C3C814B80EC602ACF54D3AD9386BCC8B /* WatchAlbumsApp.swift */,
+				A2C7937AD2966C9F1B001DD683AF6DED /* Assets.xcassets */,
 			);
 			sourceTree = "<group>";
 		};
@@ -70,13 +73,13 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		BF194773CD976C32FE100F1785620FD7 /* WatchAlbums */ = {
+		1C51B75DEE1E7EE89D60D98D2C4193D2 /* WatchAlbums */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 45519833612C52780783A36B8E0382BE /* Build configuration list for PBXNativeTarget "WatchAlbums" */;
+			buildConfigurationList = B79B5310BBC0FD40AD541EBCA36D3F6F /* Build configuration list for PBXNativeTarget "WatchAlbums" */;
 			buildPhases = (
-				8946E3794C56E08B8C0606196EDEFF6A /* Sources */,
-				1CC9000026804FD7FC26280763F74033 /* Frameworks */,
-				11D62CCE2D36AA8786FF44589A3A66CE /* Resources */,
+				FE514ED37D116193D9CDF2A96943D2B3 /* Sources */,
+				200AD6F51D4F00E3A7F83DA8F192F227 /* Frameworks */,
+				F771E94279C3A9F1FAED3EFAD1E2CA89 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -84,7 +87,7 @@
 			);
 			name = WatchAlbums;
 			packageProductDependencies = (
-				56B8226E2F3B07CDDB23C81370ABB8D3 /* AlbumsCore */,
+				B2EC98F1F2DDA27030BB348F11CBC395 /* AlbumsCore */,
 			);
 			productName = WatchAlbums;
 			productReference = 891A8BD971EC4122158E2C79DBF61A44 /* WatchAlbums.app */;
@@ -110,46 +113,67 @@
 			mainGroup = E6224896414AABEF5799F9396054AB7C;
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
-				2E10B1D275984FC7B788EE797C3A2CA4 /* XCLocalSwiftPackageReference "." */,
+				5924C10ADB71E6EA30D1B8C584E41029 /* XCLocalSwiftPackageReference "." */,
 			);
 			preferredProjectObjectVersion = 100;
 			productRefGroup = 3A04685034BD56448B7FEF006D3740AC /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				BF194773CD976C32FE100F1785620FD7 /* WatchAlbums */,
+				1C51B75DEE1E7EE89D60D98D2C4193D2 /* WatchAlbums */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		11D62CCE2D36AA8786FF44589A3A66CE /* Resources */ = {
+		F771E94279C3A9F1FAED3EFAD1E2CA89 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3014565AEA88732C51D22EB495DED241 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		8946E3794C56E08B8C0606196EDEFF6A /* Sources */ = {
+		FE514ED37D116193D9CDF2A96943D2B3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1DF8EDA5AFCFDE58F10CC17489401F64 /* ProjectStore.swift in Sources */,
-				BE0B4B45AC85D9503AEE7DC7517E43BD /* WatchAlbumsApp.swift in Sources */,
+				3D0214A64DB9CADCE3024BA69E172597 /* ProjectStore.swift in Sources */,
+				64D5FD5F946FD08972DA1E7B031A773D /* WatchAlbumsApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		643CE973CD0EA4BC0575C2EDA6AD80EF /* Release */ = {
+		4207E76AA19A33433E3CF6A6B462966F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WatchAlbums;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.joelhawksley.albumswatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		67EDE96E3F375124772BACE25CA11D18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -167,28 +191,6 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
-		};
-		78EE6F5E8A98343851DCD7EDBBFB3CBA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = WatchAlbums;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKWatchOnly = YES;
-				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.joelhawksley.albumswatch;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
 		};
 		A23A11814163C9469B074DC178D057FE /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -317,11 +319,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		45519833612C52780783A36B8E0382BE /* Build configuration list for PBXNativeTarget "WatchAlbums" */ = {
+		B79B5310BBC0FD40AD541EBCA36D3F6F /* Build configuration list for PBXNativeTarget "WatchAlbums" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				643CE973CD0EA4BC0575C2EDA6AD80EF /* Release */,
-				78EE6F5E8A98343851DCD7EDBBFB3CBA /* Debug */,
+				67EDE96E3F375124772BACE25CA11D18 /* Release */,
+				4207E76AA19A33433E3CF6A6B462966F /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -329,16 +331,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		2E10B1D275984FC7B788EE797C3A2CA4 /* XCLocalSwiftPackageReference "." */ = {
+		5924C10ADB71E6EA30D1B8C584E41029 /* XCLocalSwiftPackageReference "." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = .;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		56B8226E2F3B07CDDB23C81370ABB8D3 /* AlbumsCore */ = {
+		B2EC98F1F2DDA27030BB348F11CBC395 /* AlbumsCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2E10B1D275984FC7B788EE797C3A2CA4 /* XCLocalSwiftPackageReference "." */;
+			package = 5924C10ADB71E6EA30D1B8C584E41029 /* XCLocalSwiftPackageReference "." */;
 			productName = AlbumsCore;
 		};
 /* End XCSwiftPackageProductDependency section */

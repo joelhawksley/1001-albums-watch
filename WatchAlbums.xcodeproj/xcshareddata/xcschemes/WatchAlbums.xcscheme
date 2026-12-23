@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+               BlueprintIdentifier = "1C51B75DEE1E7EE89D60D98D2C4193D2"
                BuildableName = "WatchAlbums.app"
                BlueprintName = "WatchAlbums"
                ReferencedContainer = "container:WatchAlbums.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+            BlueprintIdentifier = "1C51B75DEE1E7EE89D60D98D2C4193D2"
             BuildableName = "WatchAlbums.app"
             BlueprintName = "WatchAlbums"
             ReferencedContainer = "container:WatchAlbums.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+            BlueprintIdentifier = "1C51B75DEE1E7EE89D60D98D2C4193D2"
             BuildableName = "WatchAlbums.app"
             BlueprintName = "WatchAlbums"
             ReferencedContainer = "container:WatchAlbums.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BF194773CD976C32FE100F1785620FD7"
+            BlueprintIdentifier = "1C51B75DEE1E7EE89D60D98D2C4193D2"
             BuildableName = "WatchAlbums.app"
             BlueprintName = "WatchAlbums"
             ReferencedContainer = "container:WatchAlbums.xcodeproj">
