@@ -8,7 +8,6 @@ final class ProjectStore {
     private struct Snapshot: Codable {
         var project: Project
         var fetchedAt: Date
-        var pending: [PendingRating] = []
     }
 
     private let defaults: UserDefaults
@@ -19,7 +18,6 @@ final class ProjectStore {
     private(set) var message: String?
 
     var project: Project? { snapshot?.project }
-    var pendingCount: Int { snapshot?.pending.count ?? 0 }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -40,12 +38,10 @@ final class ProjectStore {
         isBusy = true
         defer { isBusy = false }
         let fresh = try await api.fetch(selected)
-        let pending = try load(selected)?.pending ?? []
-        try save(Snapshot(project: fresh, fetchedAt: .now, pending: pending), for: selected)
+        try save(Snapshot(project: fresh, fetchedAt: .now), for: selected)
         defaults.set(selected.value, forKey: "selectedProject")
         name = selected
         message = nil
-        await syncPending(for: selected)
     }
 
     func refresh(explicit: Bool = false) async {
@@ -59,9 +55,8 @@ final class ProjectStore {
         defer { isBusy = false }
         do {
             let fresh = try await api.fetch(name)
-            try save(Snapshot(project: fresh, fetchedAt: .now, pending: snapshot?.pending ?? []), for: name)
+            try save(Snapshot(project: fresh, fetchedAt: .now), for: name)
             message = nil
-            await syncPending(for: name)
         } catch AlbumsError.throttled where !explicit {
             return
         } catch {
@@ -69,65 +64,16 @@ final class ProjectStore {
         }
     }
 
-    func pendingRating(for album: Album) -> PendingRating? {
-        snapshot?.pending.first { $0.albumID == album.uuid }
-    }
-
-    func pendingRating(for entry: HistoryEntry) -> PendingRating? {
-        guard let snapshot else { return nil }
-        return snapshot.pending.first { $0.matchingEntry(in: snapshot.project)?.id == entry.id }
-    }
-
-    func queue(_ album: Album, stars: Int, notes: String) throws {
-        guard let name, var snapshot, !isBusy, snapshot.project.currentAlbum?.uuid == album.uuid else {
-            throw AlbumsError.ratingRejected
-        }
-        snapshot.pending.removeAll { $0.albumID == album.uuid }
-        snapshot.pending.append(PendingRating(album: album, value: stars, notes: notes, history: snapshot.project.history))
-        try save(snapshot, for: name)
-    }
-
-    func rate(_ entry: HistoryEntry, stars: Int, notes: String) async throws {
-        guard let name, !isBusy,
-              project?.history.contains(where: { $0.id == entry.id && $0.rating == nil }) == true
+    func ratePreviousAlbum(_ entry: HistoryEntry, stars: Int, notes: String) async throws {
+        guard let name, var snapshot, !isBusy,
+              let previous = snapshot.project.previousAlbum, previous.id == entry.id, previous.rating == nil
         else { throw AlbumsError.ratingRejected }
         isBusy = true
         defer { isBusy = false }
-        try await submit(entry, stars: stars, notes: notes, for: name)
-        message = nil
-    }
-
-    private func syncPending(for name: ProjectName) async {
-        guard let snapshot else { return }
-        // Only sync against freshly fetched history, never against a cached entry.
-        for rating in snapshot.pending {
-            guard let entry = rating.matchingEntry(in: snapshot.project) else { continue }
-            do {
-                if entry.rating == nil {
-                    try await submit(entry, stars: rating.value, notes: rating.notes, for: name)
-                    return
-                }
-                try updateRating(entry, for: name)
-            } catch {
-                if !Task.isCancelled {
-                    message = "A queued rating couldn’t sync. \(Self.describe(error))"
-                }
-                return
-            }
-        }
-    }
-
-    private func submit(_ entry: HistoryEntry, stars: Int, notes: String, for name: ProjectName) async throws {
-        try await api.rate(project: name, entry: entry, rating: stars, notes: notes)
-        try updateRating(entry, for: name, stars: stars, notes: notes)
-    }
-
-    private func updateRating(_ entry: HistoryEntry, for name: ProjectName, stars: Int? = nil, notes: String = "") throws {
-        guard var snapshot else { throw AlbumsError.invalidResponse }
-        let original = snapshot.project
-        snapshot.pending.removeAll { $0.matchingEntry(in: original)?.id == entry.id }
-        if let stars { snapshot.project.markRated(entry, value: stars, notes: notes) }
+        try await api.ratePreviousAlbum(project: name, entry: previous, rating: stars, notes: notes)
+        snapshot.project.markRated(previous, value: stars, notes: notes)
         try save(snapshot, for: name)
+        message = nil
     }
 
     private func load(_ name: ProjectName) throws -> Snapshot? {

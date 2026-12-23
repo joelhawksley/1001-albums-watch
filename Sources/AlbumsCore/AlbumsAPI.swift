@@ -41,7 +41,7 @@ public actor AlbumsAPI {
         }
     }
 
-    public nonisolated static func ratingRequest(
+    public nonisolated static func previousAlbumRatingRequest(
         project: ProjectName, entry: HistoryEntry, rating: Int, notes: String
     ) throws -> URLRequest {
         guard (1...5).contains(rating) else { throw AlbumsError.invalidRating }
@@ -55,8 +55,8 @@ public actor AlbumsAPI {
         return request
     }
 
-    public func rate(project: ProjectName, entry: HistoryEntry, rating: Int, notes: String) async throws {
-        let request = try Self.ratingRequest(project: project, entry: entry, rating: rating, notes: notes)
+    public func ratePreviousAlbum(project: ProjectName, entry: HistoryEntry, rating: Int, notes: String) async throws {
+        let request = try Self.previousAlbumRatingRequest(project: project, entry: entry, rating: rating, notes: notes)
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse,
               (200..<300).contains(http.statusCode),
@@ -72,7 +72,7 @@ public actor AlbumsAPI {
         let rating: Int
         let notes: String
         let generatedAlbumId: String
-        var fromHistoryView = true
+        var fromHistoryView = false
         var isUserAlbum = false
     }
 

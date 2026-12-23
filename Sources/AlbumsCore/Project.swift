@@ -81,38 +81,14 @@ public struct HistoryEntry: Codable, Identifiable, Sendable {
 }
 
 public struct Project: Codable, Sendable {
-    public let currentAlbum: Album?
-    public let currentAlbumNotes: String?
     public let paused: Bool
     public private(set) var history: [HistoryEntry]
 
     public var ratedCount: Int { history.count { $0.rating != nil } }
-    public var newestFirst: [HistoryEntry] { history.sorted { $0.generatedAt > $1.generatedAt } }
+    public var previousAlbum: HistoryEntry? { history.max { $0.generatedAt < $1.generatedAt } }
 
     public mutating func markRated(_ entry: HistoryEntry, value: Int, notes: String) {
         guard let index = history.firstIndex(where: { $0.id == entry.id }) else { return }
         history[index].markRated(value, notes: notes)
-    }
-}
-
-public struct PendingRating: Codable, Sendable {
-    public let albumID: String
-    public let value: Int
-    public let notes: String
-    private let previouslyGeneratedIDs: Set<String>
-
-    public init(album: Album, value: Int, notes: String, history: [HistoryEntry]) {
-        albumID = album.uuid
-        self.value = value
-        self.notes = notes
-        previouslyGeneratedIDs = Set(history.filter { $0.album.uuid == album.uuid }.map(\.id))
-    }
-
-    public func matchingEntry(in project: Project) -> HistoryEntry? {
-        guard project.currentAlbum?.uuid != albumID else { return nil }
-        let matches = project.history.filter {
-            $0.album.uuid == albumID && !previouslyGeneratedIDs.contains($0.id)
-        }
-        return matches.count == 1 ? matches.first : nil
     }
 }

@@ -26,67 +26,50 @@ struct AlbumsCoreTests {
 
     @Test func decodesHistoryAndCountsOnlyStarRatings() throws {
         var project = try JSONDecoder().decode(Project.self, from: fixture())
-        let current = try #require(project.currentAlbum)
+        let previous = try #require(project.previousAlbum)
         #expect(project.paused)
-        #expect(current.name == "Ray Of Light")
-        #expect(current.artwork(width: 210)?.lastPathComponent == "medium.png")
-        #expect(project.newestFirst.map(\.id) == project.history.reversed().map(\.id))
+        #expect(previous.album.name == "Odelay")
         #expect(project.ratedCount == 1)
         #expect(project.history[1].rating == nil)
-        #expect(project.history[2].rating == nil)
-        project.markRated(project.history[2], value: 4, notes: "Great")
+        #expect(previous.rating == nil)
+        project.markRated(previous, value: 4, notes: "Great")
         let cached = try JSONDecoder().decode(Project.self, from: JSONEncoder().encode(project))
         #expect(cached.ratedCount == 2)
-        #expect(cached.newestFirst.first?.review == "Great")
+        #expect(cached.previousAlbum?.id == previous.id)
+        #expect(cached.previousAlbum?.rating == 4)
+        #expect(cached.previousAlbum?.review == "Great")
     }
 
     @Test func buildsRatingRequestWithBothIdentifiers() throws {
         let project = try JSONDecoder().decode(Project.self, from: fixture())
-        let entry = project.history[1]
+        let entry = try #require(project.previousAlbum)
         let name = try ProjectName("sample-project")
-        let request = try AlbumsAPI.ratingRequest(project: name, entry: entry, rating: 5, notes: "Loved it")
-        #expect(request.url?.absoluteString == "https://1001albumsgenerator.com/api/sample-project/5f34ee8bf0857e55ed5eba11/rate")
+        let request = try AlbumsAPI.previousAlbumRatingRequest(project: name, entry: entry, rating: 5, notes: "Loved it")
+        #expect(request.url?.absoluteString == "https://1001albumsgenerator.com/api/sample-project/5f34ee8bf0857e55ed5ebfa4/rate")
         #expect(request.httpMethod == "POST")
         #expect(request.value(forHTTPHeaderField: "Content-Type") == "application/json")
         let payload = try #require(request.httpBody)
         let body = try #require(JSONSerialization.jsonObject(with: payload) as? [String: Any])
-        #expect(body["generatedAlbumId"] as? String == "6aded3e297ce6a72c16d8651")
+        #expect(body["generatedAlbumId"] as? String == "6ae2c86dba337b633d982a15")
         #expect(body["rating"] as? Int == 5)
         #expect(body["notes"] as? String == "Loved it")
-        #expect(body["fromHistoryView"] as? Bool == true)
+        #expect(body["fromHistoryView"] as? Bool == false)
         #expect(body["isUserAlbum"] as? Bool == false)
         #expect(throws: AlbumsError.invalidRating) {
-            try AlbumsAPI.ratingRequest(project: name, entry: entry, rating: 0, notes: "")
+            try AlbumsAPI.previousAlbumRatingRequest(project: name, entry: entry, rating: 0, notes: "")
         }
     }
 
-    @Test func queuedRatingMatchesOnlyOneNewGenerationAfterRollover() throws {
-        let data = try fixture()
-        var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        var history = try #require(json["history"] as? [[String: Any]])
-        let album = try #require(json["currentAlbum"])
-        var repeatEntry: [String: Any] = [
-            "album": album, "generatedAlbumId": "older", "generatedAt": "2020-08-09T01:00:00.024Z"
-        ]
-        history.append(repeatEntry)
-        json["history"] = history
+    @Test func previousAlbumUsesGenerationTimeRatherThanHistoryOrder() throws {
+        var json = try #require(JSONSerialization.jsonObject(with: fixture()) as? [String: Any])
+        let history = try #require(json["history"] as? [[String: Any]])
+        json["history"] = Array(history.reversed())
         let decoder = JSONDecoder()
-        let before = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
-        let pending = PendingRating(album: try #require(before.currentAlbum), value: 4, notes: "", history: before.history)
-        #expect(pending.matchingEntry(in: before) == nil)
+        let reversed = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(reversed.previousAlbum?.id == "6ae2c86dba337b633d982a15")
 
-        json.removeValue(forKey: "currentAlbum")
-        let noMatch = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
-        #expect(pending.matchingEntry(in: noMatch) == nil)
-        repeatEntry["generatedAlbumId"] = "newer"
-        history.append(repeatEntry)
-        json["history"] = history
-        let after = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
-        #expect(pending.matchingEntry(in: after)?.id == "newer")
-        repeatEntry["generatedAlbumId"] = "ambiguous"
-        history.append(repeatEntry)
-        json["history"] = history
-        let ambiguous = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
-        #expect(pending.matchingEntry(in: ambiguous) == nil)
+        json["history"] = []
+        let noHistory = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(noHistory.previousAlbum == nil)
     }
 }

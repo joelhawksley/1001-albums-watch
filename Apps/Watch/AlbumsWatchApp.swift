@@ -31,32 +31,21 @@ private struct HomeView: View {
                             Label("Project paused", systemImage: "pause.circle")
                                 .font(.footnote)
                         }
-                        if let album = project.currentAlbum {
-                            Section("Today’s album") {
-                                AlbumHeading(album: album)
-                                if let queued = store.pendingRating(for: album) {
-                                    Label("\(queued.value)/5 saved on watch", systemImage: "clock")
-                                    Text("Syncs when the album moves to history and you open the app online.")
-                                        .font(.footnote).foregroundStyle(.secondary)
+                        Text("\(project.ratedCount) albums rated")
+                            .font(.footnote).foregroundStyle(.secondary)
+                        Section("Previous album") {
+                            if let entry = project.previousAlbum {
+                                if entry.rating != nil {
+                                    Text("Previous album has already been rated")
                                 } else {
-                                    RatingForm(initialNotes: project.currentAlbumNotes ?? "", busy: store.isBusy) { stars, notes in
-                                        try store.queue(album, stars: stars, notes: notes)
+                                    AlbumHeading(album: entry.album)
+                                    RatingForm(initialNotes: entry.review ?? "", busy: store.isBusy) { stars, notes in
+                                        try await store.ratePreviousAlbum(entry, stars: stars, notes: notes)
                                     }
-                                    .id(album.uuid)
+                                    .id(entry.id)
                                 }
-                            }
-                        } else {
-                            Text("No album has been generated yet.")
-                        }
-                        NavigationLink {
-                            HistoryView(store: store)
-                        } label: {
-                            VStack(alignment: .leading) {
-                                Text("History")
-                                Text("\(project.ratedCount) albums rated").font(.footnote).foregroundStyle(.secondary)
-                                if store.pendingCount > 0 {
-                                    Text("\(store.pendingCount) waiting to sync").font(.footnote).foregroundStyle(.secondary)
-                                }
+                            } else {
+                                Text("No previous album yet")
                             }
                         }
                     } else if store.isBusy {
@@ -128,74 +117,14 @@ private struct ProjectForm: View {
     }
 }
 
-private struct HistoryView: View {
-    let store: ProjectStore
-
-    var body: some View {
-        List {
-            if let project = store.project {
-                Section {
-                    Text("\(project.ratedCount) albums rated")
-                    if project.history.isEmpty { Text("No past albums yet.").foregroundStyle(.secondary) }
-                }
-                ForEach(project.newestFirst) { entry in
-                    NavigationLink {
-                        HistoryDetail(store: store, entry: entry)
-                    } label: {
-                        HStack {
-                            Cover(album: entry.album, size: 36)
-                            VStack(alignment: .leading) {
-                                Text(entry.album.name)
-                                Text(entry.album.artist).foregroundStyle(.secondary)
-                                if let rating = entry.rating {
-                                    Label("\(rating)/5", systemImage: "star.fill")
-                                } else if store.pendingRating(for: entry) != nil {
-                                    Text("Waiting to sync")
-                                } else {
-                                    Text("Not rated")
-                                }
-                            }
-                            .font(.footnote)
-                        }
-                    }
-                }
-            }
-        }
-        .navigationTitle("History")
-    }
-}
-
-private struct HistoryDetail: View {
-    let store: ProjectStore
-    let entry: HistoryEntry
-
-    var body: some View {
-        let current = store.project?.history.first { $0.id == entry.id } ?? entry
-        let pending = store.pendingRating(for: current)
-        List {
-            AlbumHeading(album: current.album)
-            if let rating = current.rating {
-                Label("Rated \(rating)/5", systemImage: "star.fill")
-                if let review = current.review, !review.isEmpty { Text(review) }
-            } else {
-                RatingForm(initialStars: pending?.value ?? 0, initialNotes: pending?.notes ?? current.review ?? "", busy: store.isBusy) { stars, notes in
-                    try await store.rate(current, stars: stars, notes: notes)
-                }
-            }
-        }
-        .navigationTitle("Past album")
-    }
-}
-
 private struct RatingForm: View {
-    @State private var stars: Int
+    @State private var stars = 0
     @State private var notes: String
     @State private var error: String?
     let busy: Bool
     let submit: (Int, String) async throws -> Void
 
-    init(initialStars: Int = 0, initialNotes: String, busy: Bool, submit: @escaping (Int, String) async throws -> Void) {
-        _stars = State(initialValue: initialStars)
+    init(initialNotes: String, busy: Bool, submit: @escaping (Int, String) async throws -> Void) {
         _notes = State(initialValue: initialNotes)
         self.busy = busy
         self.submit = submit
