@@ -26,7 +26,7 @@ target.build_configurations.each do |config|
     "CODE_SIGN_STYLE" => "Automatic",
     "CURRENT_PROJECT_VERSION" => "1",
     "GENERATE_INFOPLIST_FILE" => "YES",
-    "INFOPLIST_KEY_CFBundleDisplayName" => "WatchAlbums",
+    "INFOPLIST_KEY_CFBundleDisplayName" => "NanoAlbums",
     "INFOPLIST_KEY_WKApplication" => "YES",
     "INFOPLIST_KEY_WKWatchOnly" => "YES",
     "MARKETING_VERSION" => "0.1.0",

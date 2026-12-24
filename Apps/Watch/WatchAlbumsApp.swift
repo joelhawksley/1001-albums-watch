@@ -56,7 +56,7 @@ private struct HomeView: View {
                     }
                     .disabled(store.isBusy)
                 }
-                .navigationTitle("WatchAlbums")
+                .navigationTitle("NanoAlbums")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { settings = true } label: {

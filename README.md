@@ -1,4 +1,4 @@
-# WatchAlbums
+# NanoAlbums
 
 An unofficial, standalone watchOS app for [1001 Albums Generator](https://1001albumsgenerator.com). No iPhone companion app or music account is required.
 
