@@ -1,11 +1,12 @@
 import Foundation
 
 public enum AlbumsError: LocalizedError {
-    case invalidAddress, projectNotFound, invalidResponse, invalidRating, ratingRejected, throttled
+    case invalidAddress, shareAddress, projectNotFound, invalidResponse, invalidRating, ratingRejected, throttled
 
     public var errorDescription: String? {
         switch self {
-        case .invalidAddress: "Enter only your project path, such as your-project."
+        case .invalidAddress: "That doesn't look like a 1001 Albums project."
+        case .shareAddress: "That's a share link. Use your project page address instead."
         case .projectNotFound: "Project not found. Check the URL and try again."
         case .invalidResponse: "The service returned an unexpected response."
         case .invalidRating: "Choose a rating from 1 to 5."
