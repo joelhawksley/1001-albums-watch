@@ -80,7 +80,7 @@ public struct HistoryEntry: Codable, Identifiable, Sendable {
 }
 
 public struct Project: Codable, Sendable {
-    public let paused: Bool
+    public let paused: Bool?
     public private(set) var history: [HistoryEntry]
 
     public var ratedCount: Int { history.count { $0.rating != nil } }

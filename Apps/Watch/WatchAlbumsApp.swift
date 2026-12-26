@@ -27,7 +27,7 @@ private struct HomeView: View {
                         Text(message).font(.footnote).foregroundStyle(.orange)
                     }
                     if let project = store.project {
-                        if project.paused {
+                        if project.paused == true {
                             Label("Project paused", systemImage: "pause.circle")
                                 .font(.footnote)
                         }
