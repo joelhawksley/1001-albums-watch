@@ -27,7 +27,7 @@ struct AlbumsCoreTests {
     @Test func decodesHistoryAndCountsOnlyStarRatings() throws {
         var project = try JSONDecoder().decode(Project.self, from: fixture())
         let previous = try #require(project.previousAlbum)
-        #expect(project.paused)
+        #expect(project.paused == true)
         #expect(previous.album.name == "Odelay")
         #expect(project.ratedCount == 1)
         #expect(project.history[1].rating == nil)
@@ -71,5 +71,15 @@ struct AlbumsCoreTests {
         json["history"] = []
         let noHistory = try decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(noHistory.previousAlbum == nil)
+    }
+
+    @Test func decodesProjectWithoutPauseState() throws {
+        var json = try #require(JSONSerialization.jsonObject(with: fixture()) as? [String: Any])
+        json.removeValue(forKey: "paused")
+        let project = try JSONDecoder().decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(project.paused == nil)
+        #expect(project.previousAlbum?.album.name == "Odelay")
+        let cached = try JSONDecoder().decode(Project.self, from: JSONEncoder().encode(project))
+        #expect(cached.paused == nil)
     }
 }
