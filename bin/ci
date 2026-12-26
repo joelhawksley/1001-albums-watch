@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+commit=$(git rev-parse HEAD)
+xcrun swift test
+if [[ $(git rev-parse HEAD) != "$commit" ]]; then
+  echo "HEAD changed during the test run; rerun bin/ci." >&2
+  exit 1
+fi
+gh signoff --commit "$commit"

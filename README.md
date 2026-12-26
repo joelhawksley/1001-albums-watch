@@ -11,3 +11,5 @@ Use the gear button to test and change your project path. The last project respo
 Open `WatchAlbums.xcodeproj` in Xcode and run the `WatchAlbums` scheme on a watchOS simulator. The app supports watchOS 10 or later. To install on a physical watch, select your development team in Signing & Capabilities.
 
 Run core tests with `xcrun swift test`. The decoding fixture is a trimmed, sanitized sample based on the public `test` project response. Tests do not submit ratings to the service. To regenerate the Xcode project after adding app files, run `ruby Tools/generate_project.rb` with the `xcodeproj` gem installed.
+
+Install [gh-signoff](https://github.com/basecamp/gh-signoff) with `gh extension install basecamp/gh-signoff`. Push your commit, then run `bin/ci` on your Mac to run the core tests and sign off on GitHub if they pass.
