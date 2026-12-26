@@ -9,19 +9,36 @@ struct AlbumsCoreTests {
 
     @Test(arguments: [
         " sample-project ", "/sample-project/", "https://1001albumsgenerator.com/sample-project/",
-        "1001albumsgenerator.com/sample-project", "https://1001albumsgenerator.com/Sample-Project?x=1"
+        "1001albumsgenerator.com/sample-project", "https://1001albumsgenerator.com/Sample-Project?x=1",
+        "\tsample-project\n", "sample-project?ref=home", "http://www.1001albumsgenerator.com/sample-project#top",
+        "WWW.1001albumsgenerator.com/sample-project", "https://1001albumsgenerator.com/sample-project/history",
+        "sample-project/history"
     ])
     func acceptsProjectAddresses(_ input: String) throws {
         #expect(try ProjectName(input).value == "sample-project")
     }
 
     @Test(arguments: [
-        "", "project/history", "example.org/project", "https://example.org/project", "https://1001albumsgenerator.com.evil.example/project",
-        "https://1001albumsgenerator.com/shares/id", "https://1001albumsgenerator.com/project/history",
-        "https://1001albumsgenerator.com/a%2Fb", "https://name@1001albumsgenerator.com/project"
+        "", "example.org/project", "https://example.org/project", "https://1001albumsgenerator.com.evil.example/project",
+        "https://1001albumsgenerator.com", "https://1001albumsgenerator.com/api/v1/projects/x", "my project",
+        "https://1001albumsgenerator.com/a%2Fb", "https://name@1001albumsgenerator.com/project",
+        "/shares", "https://1001albumsgenerator.com/shares/not-a-share-id", "shares/685d83826298a765872741bb/latest",
+        "1001albumsgenerator.com/albums", "https://1001albumsgenerator.com/albums/2m8DWhADf8ui1MDNAmjX8I"
     ])
     func rejectsNonProjectAddresses(_ input: String) {
         #expect(throws: AlbumsError.invalidAddress) { try ProjectName(input) }
+        #expect(!ProjectName.isShareAddress(input))
+    }
+
+    @Test(arguments: [
+        "https://1001albumsgenerator.com/shares/685d83826298a765872741bb",
+        "1001albumsgenerator.com/shares/685d83826298a765872741bb/2026",
+        " /shares/685d83826298a765872741bb ",
+        "https://1001albumsgenerator.com/albums/2m8DWhADf8ui1MDNAmjX8I/surrealistic-pillow?utm_source=twitter"
+    ])
+    func detectsShareAddresses(_ input: String) {
+        #expect(throws: AlbumsError.shareAddress) { try ProjectName(input) }
+        #expect(ProjectName.isShareAddress(input))
     }
 
     @Test func decodesHistoryAndCountsOnlyStarRatings() throws {

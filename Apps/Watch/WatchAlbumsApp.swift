@@ -109,7 +109,9 @@ private struct ProjectForm: View {
             } header: {
                 Text("Project path")
             } footer: {
-                Text("Enter only the part after the slash, not a share link.")
+                if error == nil, ProjectName.isShareAddress(input) {
+                    Text(AlbumsError.shareAddress.localizedDescription)
+                }
             }
             if !onboarding, let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
                 Section("About") { Text("Version \(version)") }

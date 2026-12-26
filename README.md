@@ -2,7 +2,7 @@
 
 An unofficial, standalone watchOS app for [1001 Albums Generator](https://1001albumsgenerator.com). No iPhone companion app or music account is required.
 
-Enter only your project path on the watch. For `https://1001albumsgenerator.com/your-project`, enter `your-project`. Rate the previous album from 1 to 5 stars, optionally dictate or write a note, and send it straight to the site. If the previous album already has a star rating, the app shows that it has been rated instead of offering another rating. The rated count includes only albums with a star rating.
+Enter your project name or paste your project page address, such as `https://1001albumsgenerator.com/your-project`. Share links aren't project addresses, so the app asks for the project page instead. Rate the previous album from 1 to 5 stars, optionally dictate or write a note, and send it straight to the site. If the previous album already has a star rating, the app shows that it has been rated instead of offering another rating. The rated count includes only albums with a star rating.
 
 Use the gear button to test and change your project path. The last project response is available offline, but submitting a rating requires a connection. Rating uses the site's undocumented web endpoint and may stop working if it changes.
 
